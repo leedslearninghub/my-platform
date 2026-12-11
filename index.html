@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Science Video Hub — Grade 1 to Form 1</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container">
+        <h1>Science Video Hub</h1>
+        <p class="subtitle">Science video lessons for students from Grade 1 to Form 1</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="controls" aria-label="Filter lessons">
+        <div id="grade-filters" class="grade-filters"></div>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search science topics or teachers..."
+          aria-label="Search science topics or teachers"
+        />
+      </section>
+
+      <section id="video-grid" class="video-grid" aria-live="polite"></section>
+
+      <section class="teacher-panel">
+        <h2>Teacher Upload / Add Science Lesson</h2>
+        <p class="hint">
+          Paste a direct video link (<code>.mp4</code>) or YouTube link. For permanent lessons visible to all students on GitHub, add items to the <code>DEFAULT_LESSONS</code> array in <code>app.js</code>.
+        </p>
+
+        <form id="lesson-form" class="lesson-form">
+          <div class="form-row">
+            <label>
+              Lesson Title
+              <input type="text" id="lesson-title" required placeholder="e.g., Parts of a Plant" />
+            </label>
+
+            <label>
+              Grade / Form
+              <select id="lesson-grade" required>
+                <option value="Grade 1">Grade 1</option>
+                <option value="Grade 2">Grade 2</option>
+                <option value="Grade 3">Grade 3</option>
+                <option value="Grade 4">Grade 4</option>
+                <option value="Grade 5">Grade 5</option>
+                <option value="Grade 6">Grade 6</option>
+                <option value="Form 1">Form 1</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Science Topic
+              <input type="text" id="lesson-topic" required placeholder="e.g., Biology, Matter, Energy" />
+            </label>
+
+            <label>
+              Teacher Name
+              <input type="text" id="lesson-teacher" required placeholder="e.g., Mr. Silva" />
+            </label>
+          </div>
+
+          <label>
+            Video URL (.mp4 or YouTube link)
+            <input
+              type="url"
+              id="lesson-url"
+              required
+              placeholder="https://www.youtube.com/watch?v=... or https://example.com/lesson.mp4"
+            />
+          </label>
+
+          <button type="submit" class="btn-primary">Add Science Video</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
